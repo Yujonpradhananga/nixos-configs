@@ -90,7 +90,7 @@ YAZI_CONFIG_HOME = "/home/yujon/.config/yazi";
     layout = "us";
     variant = "";
   };
-
+services.udev.packages = [ pkgs.vial ];
 
 # fonts 
 fonts.packages = with pkgs; [
@@ -204,7 +204,15 @@ programs.nix-ld.enable = true;
         ];
       }))
     obs-studio
-    vial
+(symlinkJoin {
+      name = "vial";
+      paths = [ vial ];
+      nativeBuildInputs = [ makeWrapper ];
+      postBuild = ''
+        wrapProgram $out/bin/Vial \
+          --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libgpg-error ]}
+      '';
+    })
   ];
 
 nix.settings.experimental-features = ["nix-command" "flakes" "ca-derivations"];
