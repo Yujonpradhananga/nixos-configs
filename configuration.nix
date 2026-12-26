@@ -160,7 +160,6 @@ programs.nix-ld.enable = true;
     wget
     zsh
     foot
-    kanata
     kitty
     git
     awww
@@ -168,7 +167,6 @@ programs.nix-ld.enable = true;
             inherit pkgs;
             quickshell = inputs.quickshell;
         })
-    waybar
     qutebrowser
     fastfetch
     wl-clipboard
@@ -193,6 +191,7 @@ programs.nix-ld.enable = true;
     mpv
     python3
     meson
+    emacs
     unzip
     qt6.qtshadertools
     qt6.qtdeclarative
@@ -204,7 +203,7 @@ programs.nix-ld.enable = true;
         ];
       }))
     obs-studio
-(symlinkJoin {
+    (symlinkJoin {
       name = "vial";
       paths = [ vial ];
       nativeBuildInputs = [ makeWrapper ];
