@@ -90,51 +90,43 @@ YAZI_CONFIG_HOME = "/home/yujon/.config/yazi";
     layout = "us";
     variant = "";
   };
-services.udev.packages = [ pkgs.vial ];
+ 
+  services.udev.packages = [ pkgs.vial ];
 
-# fonts 
-fonts.packages = with pkgs; [
-  material-symbols 
-  noto-fonts
-  noto-fonts-cjk-sans
-  noto-fonts-color-emoji
-  font-awesome
-  proggyfonts
-  dina-font
-  fira-code-symbols
-  nerd-fonts.jetbrains-mono
-];
-
-
-environment.etc."udev/hwdb.d/70-custom-keyboard.hwdb".text = ''
-evdev:input:b0003v1A2Cp9605*
-#capslock -> left control
- KEYBOARD_KEY_70039=leftctrl
-#left alt -> backspace
- KEYBOARD_KEY_700e2=backspace
-#semicolon -> alt
- KEYBOARD_KEY_70033=leftalt
-#apostrophe -> esc
- KEYBOARD_KEY_70034=esc
-#right alt -> semicolon
- KEYBOARD_KEY_700e6=semicolon
-#left ctrl -> apostrophe
- KEYBOARD_KEY_700e0=apostrophe
-'';
+  # fonts
+  fonts.packages = with pkgs; [
+    material-symbols 
+    noto-fonts
+    noto-fonts-cjk-sans
+    noto-fonts-color-emoji
+    font-awesome
+    proggyfonts
+    dina-font
+    fira-code-symbols
+    nerd-fonts.jetbrains-mono
+  ];
 
   services.getty.autologinUser = "yujon";
+
   programs.hyprland={
 	enable=true;
 	xwayland.enable=true;
   };
+
   programs.zsh={
 	enable=true;
   };
-programs.nix-ld.enable = true;
 
   programs.yazi = {
     enable = true;
   };
+
+  programs.steam = {
+    enable = true;
+  };
+
+  programs.nix-ld.enable = true;
+
 
 
 # Define a user account. Don't forget to set a password with ‘passwd’.
@@ -176,7 +168,6 @@ programs.nix-ld.enable = true;
     cmake
     ninja
     brightnessctl
-    antigravity
     curl
     gcc
     tree-sitter
@@ -192,6 +183,7 @@ programs.nix-ld.enable = true;
     python3
     meson
     emacs
+    opencode
     unzip
     qt6.qtshadertools
     qt6.qtdeclarative
@@ -214,7 +206,7 @@ programs.nix-ld.enable = true;
     })
   ];
 
-nix.settings.experimental-features = ["nix-command" "flakes" "ca-derivations"];
+  nix.settings.experimental-features = ["nix-command" "flakes" "ca-derivations"];
 
   system.stateVersion = "25.11";
 
