@@ -142,6 +142,17 @@ YAZI_CONFIG_HOME = "/home/yujon/.config/yazi";
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
+nixpkgs.overlays = [
+  (final: prev: {
+    pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+      (pyFinal: pyPrev: {
+        pykeepass = pyPrev.pykeepass.overridePythonAttrs (_: { doCheck = false; });
+      })
+    ];
+  })
+];
+
+
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [

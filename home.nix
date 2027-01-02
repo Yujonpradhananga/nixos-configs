@@ -6,6 +6,9 @@
   home.username = "yujon";
   home.homeDirectory = "/home/yujon";
   home.stateVersion = "25.11";
+  home.packages = [
+    (pkgs.callPackage ./pkgs/river-pilot.nix { })
+  ];
   home.sessionVariables = {
     EDITOR = "nvim"; 
     QML2_IMPORT_PATH="$HOME/.local/lib/qt6/qml";

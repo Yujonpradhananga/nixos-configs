@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
 
   src = fetchurl {
     url = "https://github.com/riverai-org/river-pilot/releases/download/river-pilot%2F${version}/River-Pilot-linux-x86_64.deb";
-    hash = lib.fakeHash;
+    hash = "sha256-d0uQ6LSPYAZ55wJtK2j4702Z5NfGhIUGgLDjO5qOZ8k=";
   };
 
   nativeBuildInputs = [ dpkg autoPatchelfHook wrapGAppsHook3 ];
@@ -22,5 +22,10 @@ stdenv.mkDerivation rec {
   installPhase = ''
     mkdir -p $out
     cp -r usr/* $out/
+
+    grep -rIl '/usr/lib/river-pilot' $out | while read -r f; do
+      substituteInPlace "$f" \
+        --replace-fail /usr/lib/river-pilot $out/lib/river-pilot
+    done
   '';
 }
